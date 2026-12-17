@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net11.0;net10.0;net9.0;net8.0</TargetFrameworks>
+		<PackageId>Invokable.Storages</PackageId>
+		<Description>Persistence for Invokable.Core — Entity Framework Core storage for job tasks and journal entries with the database provider of your choice.</Description>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Invokable.Core\src\Invokable.Abstractions\Invokable.Abstractions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="[8.0.0, )" />
+		<!-- Fixes the transitive Microsoft.Extensions.Caching.Memory 8.0.0 of EF Core 8 (CVE-2024-43483). -->
+		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+</Project>
