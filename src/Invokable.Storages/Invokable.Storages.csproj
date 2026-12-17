@@ -13,6 +13,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="[8.0.0, )" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="[8.0.0, )" />
 		<!-- Fixes the transitive Microsoft.Extensions.Caching.Memory 8.0.0 of EF Core 8 (CVE-2024-43483). -->
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
 	</ItemGroup>

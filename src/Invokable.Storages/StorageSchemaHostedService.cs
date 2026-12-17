@@ -1,0 +1,44 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Invokable.Storages;
+
+/// <summary>Creates and migrates the storage schema at startup when <see cref="StoragesOptions.AutoMigrate"/> is enabled.</summary>
+internal sealed class StorageSchemaHostedService : IHostedService
+{
+    private readonly IDbContextFactory<StorageDbContext> contextFactory;
+    private readonly StoragesOptions options;
+    private readonly ILogger<StorageSchemaHostedService> logger;
+
+    /// <summary>Creates the schema hosted service.</summary>
+    /// <param name="contextFactory">Creates the database contexts.</param>
+    /// <param name="options">The storage options of the module.</param>
+    /// <param name="logger">The logger receiving diagnostics.</param>
+    public StorageSchemaHostedService(IDbContextFactory<StorageDbContext> contextFactory, StoragesOptions options, ILogger<StorageSchemaHostedService>? logger = null)
+    {
+        this.contextFactory = contextFactory ?? throw new ArgumentNullException(nameof(contextFactory));
+        this.options = options ?? throw new ArgumentNullException(nameof(options));
+        this.logger = logger ?? NullLogger<StorageSchemaHostedService>.Instance;
+    }
+
+    /// <inheritdoc />
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        if (!options.AutoMigrate)
+        {
+            return;
+        }
+
+        await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);
+        await context.Database.MigrateAsync(cancellationToken);
+        logger.LogInformation("Invokable storage schema is up to date.");
+    }
+
+    /// <inheritdoc />
+    public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+}

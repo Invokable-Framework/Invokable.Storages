@@ -17,4 +17,4 @@ Job tasks and journal entries are written through a buffered background writer â
 
 ## Status
 
-The storage implementation is in development. The contracts and the read/write integration are designed in `plan-storage.md` of the Invokable.Net workspace.
+Implemented: job tasks and journal entries are persisted through hand-written, provider-neutral migrations; reads merge the in-memory cache with the persisted history, so evicted and pre-restart executions stay visible in the dashboard and the REST API.
