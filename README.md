@@ -13,7 +13,9 @@ services.AddInvokable(configure =>
 });
 ```
 
-Job tasks and journal entries are written through a buffered background writer — an execution never waits on the database. Reads use cache-first semantics: recent executions come from memory, while evicted and pre-restart history is loaded from the database.
+Journal entries are written through a buffered background writer — an execution never waits on the database. Job task upserts are awaited by the execution lifecycle, so a finished execution is immediately consistent in the database. Reads use cache-first semantics: recent executions come from memory, while evicted and pre-restart history is loaded from the database.
+
+Job features and global features — the extension point for attaching configuration to jobs and the application — are persisted as well: an extension library hangs fluent methods on the builders and stores its configuration as a feature, with no persistence code of its own. See the [Features documentation](../Invokable.Core/docs/features.md) for the full picture.
 
 ## Status
 

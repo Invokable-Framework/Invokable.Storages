@@ -1,4 +1,5 @@
 using Invokable.Service;
+using Invokable.Storages;
 using Invokable.Storages.Records;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -9,7 +10,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Invokable.Storages.Test;
+namespace Invokable;
 
 public class StorageRoundtripTests
 {

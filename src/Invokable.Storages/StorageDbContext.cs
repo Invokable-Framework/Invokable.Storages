@@ -19,6 +19,9 @@ public class StorageDbContext : DbContext
     /// <summary>Gets the persisted journal entries.</summary>
     public DbSet<JournalEntryEntity> JournalEntries => Set<JournalEntryEntity>();
 
+    /// <summary>Gets the persisted job and global features.</summary>
+    public DbSet<JobFeatureEntity> JobFeatures => Set<JobFeatureEntity>();
+
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,6 +44,16 @@ public class StorageDbContext : DbContext
             entity.Property(e => e.JobId).IsRequired();
             entity.Property(e => e.Message).IsRequired();
             entity.HasIndex(e => new { e.JobTaskId, e.Timestamp });
+        });
+
+        modelBuilder.Entity<JobFeatureEntity>(entity =>
+        {
+            entity.ToTable("JobFeatures");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.FeatureKey).IsRequired();
+            entity.Property(e => e.ConfigJson).IsRequired();
+            entity.HasIndex(e => new { e.JobId, e.FeatureKey });
         });
     }
 }
