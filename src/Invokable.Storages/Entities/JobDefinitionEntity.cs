@@ -13,4 +13,7 @@ public class JobDefinitionEntity
 
     /// <summary>Gets or sets whether the job accepts executions.</summary>
     public bool Enabled { get; set; }
+
+    /// <summary>Gets or sets the moment the restore no longer found the job; a set timestamp marks the definition as orphaned.</summary>
+    public DateTime? LastSeenAt { get; set; }
 }

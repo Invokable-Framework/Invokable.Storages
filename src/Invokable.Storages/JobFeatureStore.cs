@@ -70,6 +70,31 @@ public sealed class JobFeatureStore : IJobFeatureStore
     }
 
     /// <inheritdoc />
+    public async Task UpsertForJobAsync(string jobId, string featureKey, string configJson, CancellationToken cancellationToken = default)
+    {
+        await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);
+
+        var entity = await context.JobFeatures
+            .SingleOrDefaultAsync(item => item.JobId == jobId && item.FeatureKey == featureKey, cancellationToken);
+        if (entity is null)
+        {
+            context.JobFeatures.Add(new JobFeatureEntity
+            {
+                Id = Guid.NewGuid(),
+                JobId = jobId,
+                FeatureKey = featureKey,
+                ConfigJson = configJson
+            });
+        }
+        else
+        {
+            entity.ConfigJson = configJson;
+        }
+
+        await context.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyDictionary<string, string>> ReadForJobAsync(string jobId, CancellationToken cancellationToken = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);

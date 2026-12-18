@@ -35,13 +35,15 @@ public sealed class JobDefinitionStore : IJobDefinitionStore
             {
                 JobId = record.JobId,
                 Name = record.Name,
-                Enabled = record.Enabled
+                Enabled = record.Enabled,
+                LastSeenAt = record.LastSeenAt
             });
         }
         else
         {
             entity.Name = record.Name;
             entity.Enabled = record.Enabled;
+            entity.LastSeenAt = record.LastSeenAt;
         }
 
         await context.SaveChangesAsync(cancellationToken);
@@ -53,6 +55,21 @@ public sealed class JobDefinitionStore : IJobDefinitionStore
         await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);
 
         var entities = await context.JobDefinitions.ToArrayAsync(cancellationToken);
-        return entities.Select(entity => new JobDefinitionRecord(entity.JobId, entity.Name, entity.Enabled)).ToArray();
+        return entities.Select(entity => new JobDefinitionRecord(entity.JobId, entity.Name, entity.Enabled, entity.LastSeenAt)).ToArray();
+    }
+
+    /// <inheritdoc />
+    public async Task RemoveAsync(string jobId, CancellationToken cancellationToken = default)
+    {
+        await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);
+
+        var entity = await context.JobDefinitions.FindAsync(new object[] { jobId }, cancellationToken);
+        if (entity is null)
+        {
+            return;
+        }
+
+        context.JobDefinitions.Remove(entity);
+        await context.SaveChangesAsync(cancellationToken);
     }
 }

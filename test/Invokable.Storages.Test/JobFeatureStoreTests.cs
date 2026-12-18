@@ -87,4 +87,36 @@ public class JobFeatureStoreTests
             File.Delete(databaseFile);
         }
     }
+
+    [Test]
+    public async Task UpsertForJobAsync_writes_one_key_without_touching_the_others()
+    {
+        var databaseFile = Path.Combine(Path.GetTempPath(), $"invokable-features-{Guid.NewGuid():N}.db");
+        try
+        {
+            var optionsBuilder = new DbContextOptionsBuilder<StorageDbContext>();
+            optionsBuilder.UseSqlite($"Data Source={databaseFile}");
+            var factory = new PooledDbContextFactory<StorageDbContext>(optionsBuilder.Options);
+
+            await using (var context = await factory.CreateDbContextAsync())
+            {
+                await context.Database.MigrateAsync();
+            }
+
+            var featureStore = new JobFeatureStore(factory);
+            await featureStore.UpsertForJobAsync("job-1", "first-key", "first-value");
+            await featureStore.UpsertForJobAsync("job-1", "second-key", "second-value");
+
+            // The upsert updates only the addressed key:
+            await featureStore.UpsertForJobAsync("job-1", "first-key", "first-updated");
+
+            var jobFeatures = await featureStore.ReadForJobAsync("job-1");
+            Assert.That(jobFeatures["first-key"], Is.EqualTo("first-updated"));
+            Assert.That(jobFeatures["second-key"], Is.EqualTo("second-value"));
+        }
+        finally
+        {
+            File.Delete(databaseFile);
+        }
+    }
 }

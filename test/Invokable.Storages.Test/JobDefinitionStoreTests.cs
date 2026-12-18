@@ -40,7 +40,8 @@ public class JobDefinitionStoreTests
             await store.UpsertAsync(new JobDefinitionRecord("job-1", "First name", true));
 
             // The upsert updates the persisted state of the same job instead of adding a second row:
-            await store.UpsertAsync(new JobDefinitionRecord("job-1", "Renamed job", false));
+            var stamp = new DateTime(2026, 12, 18, 12, 0, 0, DateTimeKind.Utc);
+            await store.UpsertAsync(new JobDefinitionRecord("job-1", "Renamed job", false, stamp));
 
             var records = await store.ReadAllAsync();
 
@@ -49,6 +50,12 @@ public class JobDefinitionStoreTests
             Assert.That(record.JobId, Is.EqualTo("job-1"));
             Assert.That(record.Name, Is.EqualTo("Renamed job"));
             Assert.That(record.Enabled, Is.False);
+            Assert.That(record.LastSeenAt, Is.EqualTo(stamp));
+
+            // The removal clears the persisted state:
+            await store.RemoveAsync("job-1");
+
+            Assert.That((await store.ReadAllAsync()).Count, Is.EqualTo(0));
         }
         finally
         {
