@@ -42,7 +42,8 @@ public sealed class StoragesModule : IInvokableModule
         services.TryAddSingleton<IDbContextFactory<StorageDbContext>>(new PooledDbContextFactory<StorageDbContext>(dbContextOptionsBuilder.Options));
         services.TryAddSingleton<IJobTaskStore, JobTaskStore>();
         services.TryAddSingleton<IJobTaskJournalStore, JobTaskJournalStore>();
-        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();
+        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();
+        services.TryAddSingleton<IJobDefinitionStore, JobDefinitionStore>();
 
         if (Options.AutoMigrate)
         {

@@ -21,6 +21,8 @@ public class StorageDbContext : DbContext
 
     /// <summary>Gets the persisted job and global features.</summary>
     public DbSet<JobFeatureEntity> JobFeatures => Set<JobFeatureEntity>();
+    /// <summary>Gets the persisted operational definition states of jobs.</summary>
+    public DbSet<JobDefinitionEntity> JobDefinitions => Set<JobDefinitionEntity>();
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -54,6 +56,14 @@ public class StorageDbContext : DbContext
             entity.Property(e => e.FeatureKey).IsRequired();
             entity.Property(e => e.ConfigJson).IsRequired();
             entity.HasIndex(e => new { e.JobId, e.FeatureKey });
+        });
+
+        modelBuilder.Entity<JobDefinitionEntity>(entity =>
+        {
+            entity.ToTable("JobDefinitions");
+            entity.HasKey(e => e.JobId);
+            entity.Property(e => e.JobId).ValueGeneratedNever();
+            entity.Property(e => e.Name).IsRequired();
         });
     }
 }
