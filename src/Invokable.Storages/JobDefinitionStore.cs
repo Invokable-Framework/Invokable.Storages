@@ -36,7 +36,9 @@ public sealed class JobDefinitionStore : IJobDefinitionStore
                 JobId = record.JobId,
                 Name = record.Name,
                 Enabled = record.Enabled,
-                LastSeenAt = record.LastSeenAt
+                LastSeenAt = record.LastSeenAt,
+                MaxConcurrency = record.MaxConcurrency,
+                MaxQueueDepth = record.MaxQueueDepth
             });
         }
         else
@@ -44,6 +46,8 @@ public sealed class JobDefinitionStore : IJobDefinitionStore
             entity.Name = record.Name;
             entity.Enabled = record.Enabled;
             entity.LastSeenAt = record.LastSeenAt;
+            entity.MaxConcurrency = record.MaxConcurrency;
+            entity.MaxQueueDepth = record.MaxQueueDepth;
         }
 
         await context.SaveChangesAsync(cancellationToken);
@@ -55,7 +59,7 @@ public sealed class JobDefinitionStore : IJobDefinitionStore
         await using var context = await contextFactory.CreateDbContextAsync(cancellationToken);
 
         var entities = await context.JobDefinitions.ToArrayAsync(cancellationToken);
-        return entities.Select(entity => new JobDefinitionRecord(entity.JobId, entity.Name, entity.Enabled, entity.LastSeenAt)).ToArray();
+        return entities.Select(entity => new JobDefinitionRecord(entity.JobId, entity.Name, entity.Enabled, entity.LastSeenAt, entity.MaxConcurrency, entity.MaxQueueDepth)).ToArray();
     }
 
     /// <inheritdoc />

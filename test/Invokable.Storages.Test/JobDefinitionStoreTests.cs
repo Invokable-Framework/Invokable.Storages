@@ -43,14 +43,25 @@ public class JobDefinitionStoreTests
             var stamp = new DateTime(2026, 12, 18, 12, 0, 0, DateTimeKind.Utc);
             await store.UpsertAsync(new JobDefinitionRecord("job-1", "Renamed job", false, stamp));
 
+            // The runtime-changeable limits persist as part of the definition state:
+            await store.UpsertAsync(new JobDefinitionRecord("job-1", "Limited job", true, null, 3, 5));
+
             var records = await store.ReadAllAsync();
 
             Assert.That(records.Count, Is.EqualTo(1));
             var record = records.Single();
             Assert.That(record.JobId, Is.EqualTo("job-1"));
-            Assert.That(record.Name, Is.EqualTo("Renamed job"));
-            Assert.That(record.Enabled, Is.False);
-            Assert.That(record.LastSeenAt, Is.EqualTo(stamp));
+            Assert.That(record.Name, Is.EqualTo("Limited job"));
+            Assert.That(record.Enabled, Is.True);
+            Assert.That(record.LastSeenAt, Is.Null);
+            Assert.That(record.MaxConcurrency, Is.EqualTo(3));
+            Assert.That(record.MaxQueueDepth, Is.EqualTo(5));
+
+            // A null limit is a value of its own (unlimited executions, no queue):
+            await store.UpsertAsync(new JobDefinitionRecord("job-1", "Unlimited job", true));
+            record = (await store.ReadAllAsync()).Single();
+            Assert.That(record.MaxConcurrency, Is.Null);
+            Assert.That(record.MaxQueueDepth, Is.Null);
 
             // The removal clears the persisted state:
             await store.RemoveAsync("job-1");
