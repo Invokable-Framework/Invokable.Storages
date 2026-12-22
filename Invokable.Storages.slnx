@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Invokable.Storages.Abstractions/Invokable.Storages.Abstractions.csproj" />
+    <Project Path="src/Invokable.Storages/Invokable.Storages.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Invokable.Storages.Test/Invokable.Storages.Test.csproj" />
+  </Folder>
+</Solution>
