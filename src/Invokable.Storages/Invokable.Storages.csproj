@@ -9,6 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\Invokable.Storages.Abstractions\Invokable.Storages.Abstractions.csproj" />
 		<ProjectReference Include="..\..\..\Invokable.Core\src\Invokable.Abstractions\Invokable.Abstractions.csproj" />
 	</ItemGroup>
 
