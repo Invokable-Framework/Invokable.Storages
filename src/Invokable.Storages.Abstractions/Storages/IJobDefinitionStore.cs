@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace Invokable.Storages;
 
 /// <summary>Persists the operational definition state of jobs; implemented by a storage package and used optionally by the core services.</summary>
-/// <remarks>The write-through keeps the stored state current on rename and enable/disable; loading the state is a planned extension.</remarks>
+/// <remarks>The write-through keeps the stored state current on rename and enable/disable; the startup restore reads and maintains the state through <see cref="ReadAllAsync"/>, and the <c>IJobService</c> owns the orphaned-definition transparency and cleanup over it.</remarks>
 public interface IJobDefinitionStore
 {
     /// <summary>Inserts or updates the persisted definition state of a job.</summary>

@@ -6,7 +6,6 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System;
-using System.Collections.Generic;
 
 namespace Invokable.Storages;
 
@@ -28,9 +27,6 @@ public sealed class StoragesModule : IInvokableModule
     /// <summary>Gets the storage options of the module.</summary>
     public StoragesOptions Options { get; } = new();
 
-    /// <summary>Gets the global features captured from the configuration builder; the dictionary is the live instance of the builder, so features attached after <c>UseStorage</c> are captured as well.</summary>
-    public IReadOnlyDictionary<object, object?> CapturedGlobalFeatures { get; private set; } = new Dictionary<object, object?>();
-
     /// <inheritdoc />
     public void ConfigureServices(IServiceCollection services)
     {
@@ -42,7 +38,7 @@ public sealed class StoragesModule : IInvokableModule
         services.TryAddSingleton<IDbContextFactory<StorageDbContext>>(new PooledDbContextFactory<StorageDbContext>(dbContextOptionsBuilder.Options));
         services.TryAddSingleton<IJobTaskStore, JobTaskStore>();
         services.TryAddSingleton<IJobTaskJournalStore, JobTaskJournalStore>();
-        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();
+        services.TryAddSingleton<IJobFeatureStore, JobFeatureStore>();
         services.TryAddSingleton<IJobDefinitionStore, JobDefinitionStore>();
 
         if (Options.AutoMigrate)
@@ -52,9 +48,8 @@ public sealed class StoragesModule : IInvokableModule
     }
 
     /// <inheritdoc />
+    /// <remarks>The global features reach the startup service through the live dictionary the core registers in DI — the module captures nothing itself.</remarks>
     public void Configure(IInvokableConfigurationBuilder builder)
     {
-        // The live dictionary reference keeps features visible that are attached after UseStorage.
-        CapturedGlobalFeatures = builder.Features;
     }
 }
