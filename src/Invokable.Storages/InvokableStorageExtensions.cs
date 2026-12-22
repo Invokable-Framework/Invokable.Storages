@@ -1,9 +1,8 @@
 using Invokable.Configuration;
-using Invokable.Module;
+using Invokable.Configuration.Module;
+using Invokable.Storages;
 using Microsoft.EntityFrameworkCore;
 using System;
-
-namespace Invokable.Storages;
 
 /// <summary>Enables the storage of Invokable.Storages in an Invokable application.</summary>
 public static class InvokableStorageExtensions

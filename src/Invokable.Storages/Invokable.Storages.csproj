@@ -5,6 +5,7 @@
 		<PackageId>Invokable.Storages</PackageId>
 		<Description>Persistence for Invokable.Core — Entity Framework Core storage for job tasks and journal entries with the database provider of your choice.</Description>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<RootNamespace>Invokable</RootNamespace>
 	</PropertyGroup>
 
 	<ItemGroup>

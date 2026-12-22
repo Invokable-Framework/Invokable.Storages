@@ -9,7 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Invokable;
+namespace Invokable.Storages.Test;
 
 public class JobDefinitionStoreTests
 {

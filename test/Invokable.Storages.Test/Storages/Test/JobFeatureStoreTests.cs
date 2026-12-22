@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Invokable;
+namespace Invokable.Storages.Test;
 
 public class JobFeatureStoreTests
 {

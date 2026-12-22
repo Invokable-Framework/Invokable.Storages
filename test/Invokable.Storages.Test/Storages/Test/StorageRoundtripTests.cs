@@ -10,7 +10,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Invokable;
+namespace Invokable.Storages.Test;
 
 public class StorageRoundtripTests
 {

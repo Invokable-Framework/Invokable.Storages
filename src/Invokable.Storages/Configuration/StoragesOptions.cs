@@ -1,4 +1,4 @@
-namespace Invokable.Storages;
+namespace Invokable.Configuration;
 
 /// <summary>Configures the storage of Invokable.Storages.</summary>
 public sealed class StoragesOptions

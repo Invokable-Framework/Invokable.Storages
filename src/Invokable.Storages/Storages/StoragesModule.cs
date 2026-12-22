@@ -1,5 +1,5 @@
 using Invokable.Configuration;
-using Invokable.Module;
+using Invokable.Configuration.Module;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
