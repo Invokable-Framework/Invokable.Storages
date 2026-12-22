@@ -17,6 +17,13 @@ Journal entries are written through a buffered background writer — an executio
 
 Job features and global features — the extension point for attaching configuration to jobs and the application — are persisted as well: an extension library hangs fluent methods on the builders and stores its configuration as a feature, with no persistence code of its own. See the [Features documentation](../Invokable.Core/docs/features.md) for the full picture.
 
+## Records and entities
+
+Two model layers with distinct roles:
+
+- **`Invokable.Storages.Records`** ([Invokable.Storages.Abstractions](../Invokable.Storages.Abstractions/README.md)) — the records exchanged between the job runtime and a store: the contract layer, provider-neutral and free of EF Core.
+- **`Entities/`** (this package) — the EF Core entities the `DbContext` maps to tables; internal to the persistence layer and translated from and to the records at the store boundary.
+
 ## Status
 
 Implemented: job tasks and journal entries are persisted through hand-written, provider-neutral migrations; reads merge the in-memory cache with the persisted history, so evicted and pre-restart executions stay visible in the dashboard and the REST API.
