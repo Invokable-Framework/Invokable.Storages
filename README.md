@@ -32,7 +32,7 @@ Job features and global features — the extension point for attaching configura
 
 Two model layers with distinct roles:
 
-- **`Invokable.Storages.Records`** ([Invokable.Storages.Abstractions](../Invokable.Storages.Abstractions/README.md)) — the records exchanged between the job runtime and a store: the contract layer, provider-neutral and free of EF Core.
+- **`Invokable.Storages.Records`** (part of the [`Invokable.Abstractions` package](https://github.com/Invokable-Framework/Invokable.Core)) — the records exchanged between the job runtime and a store: the contract layer, provider-neutral and free of EF Core.
 - **`Entities/`** (this package) — the EF Core entities the `DbContext` maps to tables; internal to the persistence layer and translated from and to the records at the store boundary.
 
 ## Status

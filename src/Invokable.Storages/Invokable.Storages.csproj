@@ -8,9 +8,14 @@
 		<RootNamespace>Invokable</RootNamespace>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\Invokable.Storages.Abstractions\Invokable.Storages.Abstractions.csproj" />
+	<ItemGroup Condition="'$(UseLocalInvokable)' == 'true'">
+		<!-- Development under the umbrella solution: local projects. -->
 		<ProjectReference Include="..\..\..\Invokable.Core\src\Invokable.Abstractions\Invokable.Abstractions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(UseLocalInvokable)' != 'true'">
+		<!-- Standalone repository builds and CI: NuGet packages. -->
+		<PackageReference Include="Invokable.Abstractions" Version="0.1.0" />
 	</ItemGroup>
 
 	<ItemGroup>
